@@ -5,26 +5,43 @@ This directory contains the complete, production-ready solution for Module 3 Pro
 ## Files
 
 - **`rag_chatbot_solution.ipynb`** - Complete Jupyter notebook with all implementations
-- **`SOLUTION_GUIDE.md`** - Detailed guide explaining the solution
+- **`model_setup.py`** - Auto-detects LLM (Anthropic / OpenAI / Ollama) and embeddings
+- **`requirements.txt`** - Python dependencies
+- **`.env.example`** - Template for API keys (copy to `.env`)
 - **`README.md`** - This file
 
 ## Quick Start
 
-### 1. Install Dependencies
+### 1. Create a virtual environment (recommended)
 
 ```bash
-pip install anthropic chromadb tiktoken python-dotenv matplotlib numpy
+python -m venv .venv
+.venv\Scripts\activate   # Windows
+# source .venv/bin/activate   # macOS/Linux
 ```
 
-### 2. Configure API Key
-
-Create a `.env` file in the project root:
+### 2. Install dependencies
 
 ```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure API key
+
+Copy the example env file and add your key:
+
+```bash
+copy .env.example .env   # Windows
+# cp .env.example .env  # macOS/Linux
+```
+
+Edit `.env` and set:
+
+```
 ANTHROPIC_API_KEY=your-api-key-here
 ```
 
-### 3. Run the Notebook
+### 4. Run the notebook
 
 ```bash
 jupyter notebook rag_chatbot_solution.ipynb
